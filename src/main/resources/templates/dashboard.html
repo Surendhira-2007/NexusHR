@@ -1,0 +1,779 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>NexusHR Management System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body{
+            background:#f4f7fb;
+            font-family:Arial,Helvetica,sans-serif;
+        }
+
+        /* Cards */
+
+        .card{
+            border:none;
+            border-radius:18px;
+        }
+
+        /* Dashboard Cards */
+
+        .dashboard-card{
+
+            color:white;
+
+            transition:.3s;
+
+            box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+        }
+
+        .dashboard-card:hover{
+
+            transform:translateY(-8px);
+
+            box-shadow:0 20px 40px rgba(0,0,0,.25);
+
+        }
+
+        .dashboard-card i{
+
+            font-size:55px;
+
+        }
+
+        .dashboard-card h2{
+
+            font-weight:bold;
+
+        }
+
+        .blue{
+            background:linear-gradient(135deg,#1976D2,#42A5F5);
+        }
+
+        .green{
+            background:linear-gradient(135deg,#2E7D32,#66BB6A);
+        }
+
+        .orange{
+            background:linear-gradient(135deg,#F57C00,#FFB74D);
+        }
+
+        .red{
+            background:linear-gradient(135deg,#C62828,#EF5350);
+        }
+
+        /* Dashboard Buttons */
+
+        .navbar-btn{
+
+            width:100%;
+
+            font-weight:bold;
+
+            border-radius:30px;
+
+            padding:10px;
+
+        }
+
+        /* Table */
+
+        .table-card{
+
+            border-radius:18px;
+
+            overflow:hidden;
+
+        }
+
+        .table thead{
+
+            background:#0d6efd;
+
+            color:white;
+
+        }
+
+        .table tbody tr:hover{
+
+            background:#eef6ff;
+
+            transition:.2s;
+
+        }
+
+        /* Charts */
+
+        .chart-card{
+
+            border-radius:18px;
+
+        }
+
+        /* Search */
+
+        .form-control{
+
+            border-radius:30px;
+
+        }
+
+        /* Footer */
+
+        footer{
+
+            margin-top:40px;
+
+            text-align:center;
+
+            color:#666;
+
+            font-size:18px;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark shadow"
+     style="background:linear-gradient(90deg,#0d6efd,#0a58ca);">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand fw-bold fs-3" href="/">
+            <i class="fa-solid fa-users"></i>
+            NexusHR
+        </a>
+
+        <div class="ms-auto d-flex align-items-center">
+
+            <!-- Notification -->
+
+            <a href="#"
+               class="nav-link position-relative me-4">
+
+                <i class="fa-solid fa-bell fs-4 text-white"></i>
+
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+
+                    3
+
+                </span>
+
+            </a>
+
+            <!-- Admin -->
+
+            <div class="dropdown">
+
+                <a class="btn text-white dropdown-toggle fw-semibold"
+                   href="#"
+                   data-bs-toggle="dropdown">
+
+                    <i class="fa-solid fa-circle-user fs-3"></i>
+
+                    Admin
+
+                </a>
+
+                <ul class="dropdown-menu dropdown-menu-end shadow">
+
+                    <li>
+                        <a class="dropdown-item" href="#">
+                            <i class="fa-solid fa-user"></i>
+                            Profile
+                        </a>
+                    </li>
+
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item text-danger"
+                           href="/logout">
+
+                            <i class="fa-solid fa-right-from-bracket"></i>
+
+                            Logout
+
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="alert alert-primary shadow-sm">
+
+    <h5>
+
+        👋 Welcome Admin!
+
+    </h5>
+
+    <small>
+
+        Manage Employees, Departments, Attendance, Leave and Payroll from one place.
+
+    </small>
+
+</div>
+<div class="container mt-4">
+
+    <h2 class="fw-bold mb-4">
+
+        <i class="fa fa-chart-line text-primary"></i>
+
+        Dashboard Overview
+
+    </h2>
+    <!-- Dashboard Cards -->
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+
+            <div class="card dashboard-card bg-primary text-white shadow">
+
+                <div class="card-body text-center">
+
+                    <i class="fas fa-users fa-3x"></i>
+
+                    <h5 class="mt-3">
+
+                        Employees
+
+                    </h5>
+
+                    <h2 th:text="${employeeCount}">
+
+                        0
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card dashboard-card bg-success text-white shadow">
+
+                <div class="card-body text-center">
+
+                    <i class="fas fa-user-check fa-3x"></i>
+
+                    <h5 class="mt-3">
+
+                        Present
+
+                    </h5>
+
+                    <h2 th:text="${presentCount}">
+
+                        0
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card dashboard-card bg-warning shadow">
+
+                <div class="card-body text-center">
+
+                    <i class="fas fa-calendar-alt fa-3x"></i>
+
+                    <h5 class="mt-3">
+
+                        Pending Leave
+
+                    </h5>
+
+                    <h2 th:text="${pendingLeaves}">
+
+                        0
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card dashboard-card bg-danger text-white shadow">
+
+                <div class="card-body text-center">
+
+                    <i class="fas fa-money-check-dollar fa-3x"></i>
+
+                    <h5 class="mt-3">
+
+                        Payroll
+
+                    </h5>
+
+                    <h2 th:text="${payrollCount}">
+
+                        0
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Navigation -->
+
+    <div class="row mt-4">
+
+        <div class="col">
+
+            <a href="/employees"
+               class="btn btn-primary navbar-btn">
+
+                Employees
+
+            </a>
+
+        </div>
+
+        <div class="col">
+
+            <a href="/departments"
+               class="btn btn-success navbar-btn">
+
+                Departments
+
+            </a>
+
+        </div>
+
+        <div class="col">
+
+            <a href="/attendance"
+               class="btn btn-warning navbar-btn">
+
+                Attendance
+
+            </a>
+
+        </div>
+
+        <div class="col">
+
+            <a href="/leave"
+               class="btn btn-info text-white navbar-btn">
+
+                Leave
+
+            </a>
+
+        </div>
+
+        <div class="col">
+
+            <a href="/payroll"
+               class="btn btn-dark navbar-btn">
+
+                Payroll
+
+            </a>
+
+        </div>
+
+        <div class="col">
+
+            <a href="/attendanceReport"
+               class="btn btn-secondary navbar-btn">
+
+                Reports
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <hr class="my-4">
+
+
+    <!-- Search -->
+    <div class="row mb-4">
+
+        <div class="col-md-10">
+
+            <input type="text"
+                   class="form-contacrol shadow-sm rounded-pill"
+                   placeholder="🔍 Search Employee by Name, Email or Department">
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-primary w-100 rounded-pill">
+
+                <i class="fa fa-search"></i>
+
+                Search
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Quick Actions -->
+
+    <div class="d-flex flex-wrap gap-3 mb-4">
+
+        <a href="/addEmployee" class="btn btn-success rounded-pill px-4">
+            <i class="fa fa-user-plus"></i> Add Employee
+        </a>
+
+        <a href="/attendance" class="btn btn-warning rounded-pill px-4">
+            <i class="fa fa-calendar-check"></i> Attendance
+        </a>
+
+        <a href="/leave" class="btn btn-info rounded-pill px-4 text-white">
+            <i class="fa fa-calendar-days"></i> Leave
+        </a>
+
+        <a href="/payroll" class="btn btn-dark rounded-pill px-4">
+            <i class="fa fa-money-check-dollar"></i> Payroll
+        </a>
+
+        <a href="/report/pdf" class="btn btn-danger rounded-pill px-4">
+            <i class="fa fa-file-pdf"></i> PDF
+        </a>
+
+        <a href="/employees/export" class="btn btn-success rounded-pill px-4">
+            <i class="fa fa-file-excel"></i> Excel
+        </a>
+
+    </div>
+    <!-- Employee Table -->
+
+    <div class="card table-card shadow">
+
+        <div class="card-header bg-dark text-white">
+
+            <h4 class="mb-0">
+
+                Employee List
+
+            </h4>
+
+        </div>
+
+        <div class="card-body p-0">
+
+            <table class="table table-hover table-striped mb-0">
+
+                <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Photo</th>
+
+                    <th>Name</th>
+
+                    <th>Email</th>
+
+                    <th>Department</th>
+
+                    <th>Salary</th>
+
+                    <th width="180">Action</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="employee : ${employees}">
+
+                    <td th:text="${employee.id}"></td>
+
+                    <td>
+
+                        <img th:if="${employee.photo != null}"
+                             th:src="@{'/uploads/' + ${employee.photo}}"
+                             width="60"
+                             height="60"
+                             style="border-radius:50%;object-fit:cover;">
+
+                        <span th:if="${employee.photo == null}">
+
+                        <img th:if="${employee.photo!=null}"
+                             th:src="@{'/uploads/'+${employee.photo}}"
+                             width="55"
+                             height="55"
+                             class="rounded-circle border">
+
+<img th:if="${employee.photo==null}"
+     src="/images/default-user.png"
+     width="55"
+     height="55"
+     class="rounded-circle border">
+
+                    </span>
+
+                    </td>
+
+                    <td th:text="${employee.name}"></td>
+
+                    <td th:text="${employee.email}"></td>
+
+                    <td th:text="${employee.department}"></td>
+
+                    <td th:text="${employee.salary}"></td>
+
+                    <td>
+
+                        <a class="btn btn-warning btn-sm rounded-pill">
+
+                            <i class="fa fa-pen"></i>
+
+                            Edit
+
+                        </a>
+
+                        <a class="btn btn-danger btn-sm rounded-pill">
+
+                            <i class="fa fa-trash"></i>
+
+                            Delete
+
+                        </a>
+
+
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Dashboard Charts -->
+
+    <div class="row mt-5">
+
+        <div class="col-md-6">
+
+            <div class="card chart-card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h5 class="mb-0">
+
+                        Employees by Department
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="departmentChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card chart-card shadow">
+
+                <div class="card-header bg-success text-white">
+
+                    <h5 class="mb-0">
+
+                        Attendance Status
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="attendanceChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+
+        © 2026 NexusHR Management System
+
+        <br>
+
+        Developed using Spring Boot | Thymeleaf | Bootstrap | MySQL
+
+    </footer>
+
+</div>
+
+<script th:inline="javascript">
+
+    const deptCtx = document.getElementById('departmentChart');
+
+    new Chart(deptCtx, {
+
+        type: 'bar',
+
+        data: {
+
+            labels: ['IT','HR','Finance'],
+
+            datasets: [{
+
+                label: 'Employees',
+
+                data: [
+
+                    /*[[${itCount}]]*/0,
+
+                    /*[[${hrCount}]]*/0,
+
+                    /*[[${financeCount}]]*/0
+
+                ],
+
+                backgroundColor: [
+
+                    '#0d6efd',
+
+                    '#198754',
+
+                    '#ffc107'
+
+                ]
+
+            }]
+
+        },
+
+        options: {
+
+            responsive:true,
+
+            plugins:{
+
+                legend:{
+
+                    display:false
+
+                }
+
+            }
+
+        }
+
+    });
+
+    const attCtx = document.getElementById('attendanceChart');
+
+    new Chart(attCtx, {
+
+        type:'pie',
+
+        data:{
+
+            labels:['Present','Absent'],
+
+            datasets:[{
+
+                data:[
+
+                    /*[[${presentCount}]]*/0,
+
+                    /*[[${absentCount}]]*/0
+
+                ],
+
+                backgroundColor:[
+
+                    '#198754',
+
+                    '#dc3545'
+
+                ]
+
+            }]
+
+        },
+
+        options:{
+
+            responsive:true
+
+        }
+
+    });
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
+
+
